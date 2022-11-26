@@ -32,7 +32,7 @@ Set up event registering
 
 Event registering is required to visualize events from motion-UI. Is is also needed to receive mail alerts on event start and end.
 
-On the **MOTION CONFIGURATION** section:
+From the **MOTION CONFIGURATION** section:
 
 1. Use the |Cog icon| button to automaticaly set up event registering on a specific camera. Repeat the operation for all of the cameras you wish to register events.
 2. This will generate and configure new parameters in the camera configuration file:
