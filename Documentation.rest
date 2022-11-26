@@ -1,0 +1,123 @@
+(WIP)
+
+.. |Add icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/resources/icons/plus.svg
+  :width: 13
+  :alt: Add icon
+
+.. |Delete icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/resources/icons/bin.svg
+  :width: 13
+  :alt: Delete icon
+
+.. |Cog icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/resources/icons/cog.svg
+  :width: 13
+  :alt: Cog icon
+
+
+Installation
+============
+
+(needs writing)
+
+
+Motion
+======
+
+Basic configuration
+-------------------
+
+(needs writing)
+
+Set up event registering
+------------------------
+
+Event registering is required to visualize events from motion-UI. Is is also needed to receive mail alerts on event start and end.
+
+On the **MOTION CONFIGURATION** section:
+
+1. Use the |Cog icon| button to automaticaly set up event registering on a specific camera. Repeat the operation for all of the cameras you wish to register events.
+2. This will generate and configure new parameters in the camera configuration file:
+
+      on_event_start: This will send a signal to the motionui service that a new event has started.
+
+      on_event_end: This will send a signal to the motionui service that the current event has finished.
+      
+      on_movie_end: This will send a signal to the motionui that a new video file has been generated for the current event.
+
+3. (optionnal) You can set up another param to also register picture generation. It is not recommended as this will register a lot of files (hundred of) and you will receive a lot of mail alerts (if enabled).
+
+      Param name: on_picture_save
+
+      Param value: /var/lib/motionui/tools/event --cam-id %t --event %v --file %f
+
+(insert gif)
+
+
+#############################################################
+
+
+Set up alert
+------------
+
+(needs writing)
+
+
+#############################################################
+
+
+Start and stop motion
+---------------------
+
+Use the **Start/stop capture** button to start or stop motion service.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/start-stop-button.png
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/start-stop-button.png
+
+
+#############################################################
+
+
+Set up motion auto start and stop
+---------------------------------
+
+
+
+
+
+
+
+
+Visualize live stream
+=====================
+
+Use the **Visualize** button to be redirected to the camera live stream page:
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-button.png
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-button.png
+
+
+#############################################################
+
+
+Add a http camera
+-----------------
+
+From the **Live** page:
+
+1. Use the |Add icon| button to add a new http camera stream.
+2. Define a name and specify the URL that point directly to the JPEG image provided by the camera stream.
+3. Use the **Add** button to save. You can then edit the camera settings to change the rotation or the refreshing if needed.
+
+(insert gif)
+
+
+#############################################################
+
+
+Delete a camera
+---------------
+
+From the Live page:
+
+1. Use the |Delete icon| to delete a camera.
+
+(insert gif)
