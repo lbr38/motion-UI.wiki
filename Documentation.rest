@@ -63,15 +63,15 @@ Be sure that event registering is setted up in motion configuration file(s). Oth
 
 1. Use the **Enable and configure alert** button to enable mail alerts.
 
-.. image:: 
-   :target:
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts-button.png
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts-button.png
 
-1. Use the **Configure alert** button to show the **Configure alerts** panel.
-2. Define alerts time period for every day of the week and one or more mail recipients (separated by a comma).
-3. Save time period configuration.
-4. If no **mutt configuration** has been setted up, generate a new mutt configuration file by using the **Generate muttrc config template**. The template generates a default configuration for a Gmail account, if you wish to use another account type, you will have to search the Internet for the proper SMTP URL to use.
-5. Specify the **sender mail** and the **sender mail password** (the sender mail can be the same as the recipient mail).
-6. Save mutt configuration.
+2. Use the **Configure alert** button to show the **Configure alerts** panel.
+3. Define alerts time period for every day of the week and one or more mail recipients (separated by a comma).
+4. Save time period configuration.
+5. If no **mutt configuration** has been setted up, generate a new mutt configuration file by using the **Generate muttrc config template**. The template generates a default configuration for a Gmail account, if you wish to use another account type, you will have to search the Internet for the proper SMTP URL to use.
+6. Specify the **sender mail** and the **sender mail password** (the sender mail can be the same as the recipient mail).
+7. Save mutt configuration.
 
 .. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts/configure.gif
    :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts/configure.gif
@@ -100,11 +100,26 @@ Use the **Start/stop capture** button to start or stop motion service.
 Set up motion auto start and stop
 ---------------------------------
 
+1. Use the **Enable and configure autostart** button to enable motion auto start and stop.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart-button.png
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart-button.png
+
+2. Use the **Configure autostart** button to show the **Configure autostart** panel.
+3. Define autostart time period for every day of the week.
+4. Save time period configuration.
+5. You can enable autostart and stop **on network device presence**. This will allow motion service to **start** when there is none of the configured device(s) connected to the local network (when nobody is at home). Motion service will **stop** if at least one of the configured device(s) is connected to the local network (someone is at home). 
+6. If you choose to enable autostart and stop on network device presence, you have to specify device's IPv4 address. Be sure to configure static IP adress on your device(s) to be sure they never change, use you local home router to define static DHCP lease for each of your devices.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart/configure.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart/configure.gif
+
+**Notes**:
+
+- If autostart and stop **on network device presence** is enabled then time period configuration will be ignored.
 
 
-
-
-
+#############################################################
 
 
 Visualize live stream
@@ -125,7 +140,7 @@ Add a http camera
 From the **Live** page:
 
 1. Use the |Add icon| button to add a new http camera stream.
-2. Define a name and specify the URL that point directly to the JPEG image provided by the camera stream.
+2. Define a name and specify the URL **that point directly to the JPEG image** provided by the camera stream.
 3. Use the **Add** button to save. You can then edit the camera settings to change the rotation or the refreshing if needed.
 
 .. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-camera/add.gif
