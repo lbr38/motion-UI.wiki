@@ -37,19 +37,20 @@ From the **MOTION CONFIGURATION** section:
 1. Use the |Cog icon| button to automaticaly set up event registering on a specific camera. Repeat the operation for all of the cameras you wish to register events.
 2. This will generate and configure new parameters in the camera configuration file:
 
-      on_event_start: This will send a signal to the motionui service that a new event has started.
+      **on_event_start:** This will send a signal to the motionui service that a new event has started.
 
-      on_event_end: This will send a signal to the motionui service that the current event has finished.
+      **on_event_end:** This will send a signal to the motionui service that the current event has finished.
       
-      on_movie_end: This will send a signal to the motionui that a new video file has been generated for the current event.
+      **on_movie_end:** This will send a signal to the motionui that a new video file has been generated for the current event.
 
 3. (optionnal) You can set up another param to also register picture generation. It is not recommended as this will register a lot of files (hundred of) and you will receive a lot of mail alerts (if enabled).
 
-      Param name: on_picture_save
+      **Param name:** on_picture_save
 
-      Param value: /var/lib/motionui/tools/event --cam-id %t --event %v --file %f
+      **Param value:** /var/lib/motionui/tools/event --cam-id %t --event %v --file %f
 
-(insert gif)
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/events-registering/setup.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/events-registering/setup.gif
 
 
 #############################################################
@@ -58,7 +59,27 @@ From the **MOTION CONFIGURATION** section:
 Set up alert
 ------------
 
-(needs writing)
+Be sure that event registering is setted up in motion configuration file(s). Otherwise you will not receive any alert on event start nor on file saving. Check the `Set up event registering <https://github.com/lbr38/motion-UI/wiki/Documentation#set-up-event-registering>`_ section.
+
+1. Use the **Enable and configure alert** button to enable mail alerts.
+
+.. image:: 
+   :target:
+
+1. Use the **Configure alert** button to show the **Configure alerts** panel.
+2. Define alerts time period for every day of the week and one or more mail recipients (separated by a comma).
+3. Save time period configuration.
+4. If no **mutt configuration** has been setted up, generate a new mutt configuration file by using the **Generate muttrc config template**. The template generates a default configuration for a Gmail account, if you wish to use another account type, you will have to search the Internet for the proper SMTP URL to use.
+5. Specify the **sender mail** and the **sender mail password** (the sender mail can be the same as the recipient mail).
+6. Save mutt configuration.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts/configure.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts/configure.gif
+
+**Notes**:
+
+- Specify Start: **--:--** / End: **--:--** if you wish to not receive any alert on one specific day of the week.
+- Specify Start: **00:00** / End: **00:00** if you wish to receive alerts 24hours a day.
 
 
 #############################################################
