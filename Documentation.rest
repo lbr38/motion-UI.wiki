@@ -128,7 +128,8 @@ From the **Live** page:
 2. Define a name and specify the URL that point directly to the JPEG image provided by the camera stream.
 3. Use the **Add** button to save. You can then edit the camera settings to change the rotation or the refreshing if needed.
 
-(insert gif)
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-camera/add.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-camera/add.gif
 
 
 #############################################################
@@ -141,4 +142,5 @@ From the Live page:
 
 1. Use the |Delete icon| to delete a camera.
 
-(insert gif)
+.. image:: https://github.com/lbr38/resources/blob/main/screenshots/motionui/documentation/live-camera/delete.gif
+   :target: https://github.com/lbr38/resources/blob/main/screenshots/motionui/documentation/live-camera/delete.gif
