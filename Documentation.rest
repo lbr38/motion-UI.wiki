@@ -278,8 +278,11 @@ Be sure that event registering is setted up in motion configuration file(s). Oth
 
 1. Use the **Enable and configure alert** button to enable mail alerts.
 
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts-button.png
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts-button.png
+.. raw:: html
+
+    <div align="center">
+        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts-button.png">
+    </div>
 
 2. Use the **Configure alert** button to show the **Configure alerts** panel.
 3. Define alerts time period for every day of the week and one or more mail recipients (separated by a comma).
@@ -305,8 +308,11 @@ Start and stop motion
 
 Use the **Start/stop capture** button to start or stop motion service.
 
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/start-stop-button.png
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/start-stop-button.png
+.. raw:: html
+
+    <div align="center">
+        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/start-stop-button.png">
+    </div>
 
 
 #############################################################
@@ -317,8 +323,11 @@ Set up motion auto start and stop
 
 1. Use the **Enable and configure autostart** button to enable motion auto start and stop.
 
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart-button.png
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart-button.png
+.. raw:: html
+
+    <div align="center">
+        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart-button.png">
+    </div>
 
 2. Use the **Configure autostart** button to show the **Configure autostart** panel.
 3. Define autostart time period for every day of the week.
@@ -342,9 +351,11 @@ Visualize live stream
 
 Use the **Visualize** button to be redirected to the camera live stream page:
 
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-button.png
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-button.png
-   :align: center
+.. raw:: html
+
+    <div align="center">
+        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-button.png">
+    </div>
 
 
 #############################################################
