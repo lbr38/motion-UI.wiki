@@ -58,7 +58,7 @@ yum install nginx php-fpm php-cli php-pdo php-curl
 #############################################################
 
 
-Motion-UI installation
+Installating motion-UI
 ----------------------
 
 Login as **root** or use a **sudo user** to proceed installation.
@@ -203,8 +203,8 @@ Use following credentials to first login to motion-UI:
 #############################################################
 
 
-Motion
-======
+Configuring motion
+==================
 
 Basic configuration
 -------------------
@@ -215,7 +215,8 @@ Basic configuration
 
 
 
-
+Configuring motion-UI
+=====================
 
 
 Set up event registering
