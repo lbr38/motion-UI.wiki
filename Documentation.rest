@@ -204,13 +204,38 @@ Use following credentials to first login to motion-UI:
 Configuring motion
 ==================
 
+motion minimal required version **>= 4.2**
+
 Basic configuration
 -------------------
 
-(needs writing)
+By default, motion comes with multiples configuration files in **/etc/motion/** directory:
 
+- **motion.conf** the main configuration file
+- **additional configuration files**, one per camera
 
+.. code-block::
 
+   motion.conf
+   camera1-dist.conf
+   camera2-dist.conf
+   camera3-dist.conf
+   camera4-dist.conf
+
+Best practice is to use **motion.conf** for general configuration and use additional configuration files to **configure each camera individually**. Then have these additional configuration files taken into account by the main file (see the very bottom of motion.conf to include additional files).
+
+For each camera:
+
+- Make sure to specify a **camera Id** (camera_id). Must be a numeric value.
+- Make sure (if the version of motion supports it) to specify a **camera name** (camera_name).
+- Make sure to specify a **target directory** (target_dir) for saving images and/or videos and that it is readable and writeable for the **motionui** group.
+- Test that everything is working well 
+
+Check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
+
+**Notes**:
+
+- If your camera(s) uses **RTSP** protocol, it will not be viewable from **motion-UI** live stream visualization page as HTML is not designed to display RTSP streams. Only MPEG/JPEG camera(s) are supported.
 
 
 Configuring motion-UI
@@ -365,7 +390,7 @@ motionui
 
 Available parameters are:
 
-.. code-block:: bash
+.. code-block::
 
    -i | --install          ➤  Execute motion-UI installation wizard.
    -p | --set-permissions  ➤  Set necessary permissions on motion-UI directories and files.
