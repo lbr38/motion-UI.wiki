@@ -344,6 +344,7 @@ Use the **Visualize** button to be redirected to the camera live stream page:
 
 .. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-button.png
    :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-button.png
+   :align: center
 
 
 #############################################################
