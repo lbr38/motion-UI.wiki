@@ -92,7 +92,7 @@ I can't provide full nginx and PHP configuration but here is an example vhost fo
 server unix:/run/php/php8.1-fpm.sock;      => path to PHP unix socket
 SERVER-IP                                  => Server IP address
 SERVERNAME.MYDOMAIN.COM                    => motion-UI dedicated domain name 
-PATH-TO-CERTIFICATE                        => SSL certificate and key files names
+PATH-TO-CERTIFICATE                        => SSL certificate and key filenames
 set $WWW_DIR '/var/www/motionui';          => specify root path to the motion-UI directory (default is /var/www/motionui)
 ```
 
