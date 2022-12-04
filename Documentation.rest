@@ -1,5 +1,3 @@
-(WIP)
-
 .. |Add icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/resources/icons/plus.svg
   :width: 13
   :alt: Add icon
@@ -351,3 +349,24 @@ From the Live page:
 
 .. image:: https://github.com/lbr38/resources/blob/main/screenshots/motionui/documentation/live-camera/delete.gif
    :target: https://github.com/lbr38/resources/blob/main/screenshots/motionui/documentation/live-camera/delete.gif
+
+
+#############################################################
+
+
+Useful
+======
+
+You can use the **motionui** script to perform actions on your installation:
+
+```
+motionui
+```
+
+Available parameters are:
+
+.. raw:: html
+
+   -i | --install          ➤  Execute motion-UI installation wizard.
+   -p | --set-permissions  ➤  Set necessary permissions on motion-UI directories and files.
+   -s | --deploy-service   ➤  Deploy motion-UI service.
