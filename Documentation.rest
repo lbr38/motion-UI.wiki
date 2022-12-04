@@ -379,6 +379,22 @@ From the Live page:
 #############################################################
 
 
+Tips and debugging
+==================
+
+If a message saying that **motionui service** is not started, start it from the terminal:
+
+```
+sudo sytemctl start motionui
+```
+
+If motion configuration files are displayed as not readable or writable even after setting proper permissions on it, just restart PHP-FPM:
+
+```
+sudo systemctl restart php8.1-fpm restart
+```
+
+
 Useful
 ======
 
