@@ -365,8 +365,9 @@ motionui
 
 Available parameters are:
 
-.. raw:: html
+.. code-block:: bash
 
    -i | --install          ➤  Execute motion-UI installation wizard.
    -p | --set-permissions  ➤  Set necessary permissions on motion-UI directories and files.
    -s | --deploy-service   ➤  Deploy motion-UI service.
+
