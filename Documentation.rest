@@ -11,7 +11,7 @@
   :alt: Cog icon
 
 
-Installation
+Motion-UI installation
 ============
 
 Requirements
