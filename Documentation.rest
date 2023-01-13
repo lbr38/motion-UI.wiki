@@ -160,14 +160,13 @@ server {
     }
 
     location / {
-        index index.php;
+        rewrite ^ /index.php;
     }
 
     location ~ \.php$ {
         root $WWW_DIR/public;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $request_filename;
-        #include fastcgi.conf;
         fastcgi_param HTTPS on;
         # Avoid sending the security headers twice
         fastcgi_param modHeadersAvailable true;
