@@ -393,11 +393,10 @@ From the Live page:
 Tips and debugging
 ==================
 
-If a message saying that **motionui service** is not started, start it from the terminal:
-
-
 The motionui service is not started
 -----------------------------------
+
+If a message saying that **motionui service** is not started, start it from the terminal:
 
 ```
 sudo systemctl start motionui
