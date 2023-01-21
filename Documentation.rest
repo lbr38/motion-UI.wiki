@@ -14,10 +14,16 @@
 Motion-UI installation
 ============
 
+Supported OS
+------------
+
+- Debian 10, 11 (including Ubuntu and others derivatives from these Debian versions)
+
+
 Requirements
 ------------
 
-Following **dependencies** are required for **motion-UI**:
+1. Following **dependencies** are required for **motion-UI**:
 
 - **motion**: the motion detection software (if not already installed). Release version must be >= 4.1
 - **sqlite**: motion-UI service may need to access and insert data in motion-UI database
@@ -36,7 +42,7 @@ apt install motion sqlite3 mutt curl
 yum install motion sqlite mutt curl
 ```
 
-- The server running **motion** must also run a webserver with PHP enabled (nginx recommended) to run **motion-UI**.
+2. The server running **motion** must also run a webserver with PHP enabled (nginx recommended) to run **motion-UI**.
 
 **Installation on a Debian system** (you will need to have access to a repository providing PHP8.1 packages):
 
