@@ -19,7 +19,7 @@ Requirements
 
 Following **dependencies** are required for **motion-UI**:
 
-- **motion** (release version >= 4.1): the motion detection software (if not already installed)
+- **motion**: the motion detection software (if not already installed). Release version must be >= 4.1
 - **sqlite**: motion-UI service may need to access and insert data in motion-UI database
 - **mutt**: to receive mail alerts when a new motion has been detected
 - **curl**: to check for new available release
@@ -56,10 +56,10 @@ yum install nginx php-fpm php-cli php-pdo php-curl
 #############################################################
 
 
-Installating motion-UI
+Installing motion-UI
 ----------------------
 
-Login as **root** or use a **sudo user** to proceed installation.
+Login as **root** or use a **sudo** to proceed installation.
 
 1. Clone the git project:
 
@@ -203,7 +203,7 @@ Use following credentials to first login to motion-UI:
 Configuring motion
 ==================
 
-motion minimal required version **>= 4.2**
+Version required **>= 4.1**
 
 Basic configuration
 -------------------
