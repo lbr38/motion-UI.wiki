@@ -54,6 +54,8 @@ Install motion-UI
 
 Login as **root** or use **sudo** to proceed installation.
 
+**Installation on a Debian system**:
+
 1. Add motion-UI repository key:
 
 ```
@@ -77,10 +79,32 @@ echo "deb https://packages.bespin.ovh/repo/motionui/focal/main_prod focal main" 
 ```
 
 3. Update and install:
+
 ```
 apt update
 apt install motionui
 ```
+
+**Installation on a Redhat/CentOS system**:
+
+1. Add motion-UI repository:
+
+```
+echo -e "[motionui]
+name=motionui repo on packages.bespin.ovh
+comment=motionui repo on packages.bespin.ovh
+baseurl=https://packages.bespin.ovh/repo/motionui_prod
+enabled=1
+gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh_rpm.pub
+gpgcheck=1" > /etc/yum.repos.d/motionui.repo
+```
+
+2. Install:
+
+```
+yum install motionui
+```
+
 
 **Done**! You must complete your webserver and vhost configuration to access **motion-UI** from a web browser.
 
