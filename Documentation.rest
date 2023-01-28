@@ -14,6 +14,25 @@
 Motion-UI installation
 ======================
 
+Where to install motion-UI?
+---------------------------
+
+You must install **motion-UI** on the same host/server that runs the **motion** service.
+
+If you want to access and watch your http cameras stream from **motion-UI**, the server must have access to those cameras as well.
+
+e.g. of a home installation:
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/motion-draw-io.png
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/motion-draw-io.png
+
+As the server is exposed to the Internet, be sure to set up some security between each points with firewall rules / IP filtering. e.g.:
+
+- Camera's http stream must only be accessible by the server on the local network.
+- Server's motion-UI must only be accessible from outside by using a VPN.
+
+#############################################################
+
 Supported OS
 ------------
 
