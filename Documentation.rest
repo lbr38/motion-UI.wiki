@@ -12,73 +12,55 @@
 
 
 Motion-UI installation
-============
+======================
 
 Supported OS
 ------------
 
-- Debian 10, 11 (including Ubuntu and others derivatives from these Debian versions)
+- Debian 10, 11 (including Ubuntu derivatives)
 
 
 Requirements
 ------------
 
-1. Following **dependencies** are required for **motion-UI**:
-
-- **motion**: the motion detection software (if not already installed). Release version must be >= 4.1
-- **sqlite**: motion-UI service may need to access and insert data in motion-UI database
-- **mutt**: to receive mail alerts when a new motion has been detected
-- **curl**: to check for new available release
-
-**Installation on a Debian system:**
-
-```
-apt install motion sqlite3 mutt curl
-```
-
-**Installation on a Redhat/CentOS system:**
-
-```
-yum install motion sqlite mutt curl
-```
-
-2. The server running **motion** must also run a webserver with PHP enabled (nginx recommended) to run **motion-UI**.
-
-**Installation on a Debian system** (you will need to have access to a repository providing PHP8.1 packages):
-
-```
-apt install nginx php8.1-fpm php8.1-cli php8.1-sqlite3 php8.1-curl
-```
-
-**Installation on a Redhat/CentOS system** (you will need to have access to a repository providing PHP8.1 packages):
-
-```
-yum install nginx php-fpm php-cli php-pdo php-curl
-```
-
-- You later may need a **domain name** and DNS configuration to make sure you can access **motion-UI** from outside.
+- **motion**
+- A webserver with PHP enabled (nginx recommended) to serve **motion-UI**.
 
 
 #############################################################
 
 
-Installing motion-UI
-----------------------
+Install motion-UI
+-----------------
 
-Login as **root** or use a **sudo** to proceed installation.
+Login as **root** or use **sudo** to proceed installation.
 
-1. Clone the git project:
-
-```
-cd /tmp
-git clone https://github.com/lbr38/motion-UI.git
-```
-
-2. Execute the installation wizard and follow the instructions:
+1. Add motion-UI repository key:
 
 ```
-cd /tmp/motion-UI/
-sudo ./motionui --install
+curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh_deb.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh_deb.gpg
+```
+
+2. Add motion-UI repository:
+
+```
+# For Debian 11
+echo "deb https://packages.bespin.ovh/repo/motionui/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/motionui.list
+
+# For Debian 10
+echo "deb https://packages.bespin.ovh/repo/motionui/buster/main_prod buster main" > /etc/apt/sources.list.d/motionui.list
+
+# For Ubuntu Jammy 22.04
+echo "deb https://packages.bespin.ovh/repo/motionui/jammy/main_prod jammy main" > /etc/apt/sources.list.d/motionui.list
+
+# For Ubuntu Focal 20.04
+echo "deb https://packages.bespin.ovh/repo/motionui/focal/main_prod focal main" > /etc/apt/sources.list.d/motionui.list
+```
+
+3. Update and install:
+```
+apt update
+apt install motionui
 ```
 
 **Done**! You must complete your webserver and vhost configuration to access **motion-UI** from a web browser.
@@ -87,20 +69,29 @@ sudo ./motionui --install
 #############################################################
 
 
-Serving motion-UI
------------------
+Install a webserver and serve motion-UI
+---------------------------------------
 
-You must create a basic vhost in your webserver to serve **motion-UI** (with PHP enabled to execute scripts from that directory).
-
-I can't provide full nginx and PHP configuration but here is an example vhost for nginx below. Be sure to adapt some values:
+**Installation on a Debian system** (you will need to have access to a repository providing PHP 8.1 packages):
 
 ```
-server unix:/run/php/php8.1-fpm.sock;      => path to PHP unix socket
-SERVER-IP                                  => Server IP address
-SERVERNAME.MYDOMAIN.COM                    => motion-UI dedicated domain name 
-PATH-TO-CERTIFICATE                        => SSL certificate and key filenames
-set $WWW_DIR '/var/www/motionui';          => specify root path to the motion-UI directory (default is /var/www/motionui)
+apt install nginx php8.1-fpm php8.1-cli php8.1-sqlite3 php8.1-curl
 ```
+
+**Installation on a Redhat/CentOS system** (you will need to have access to a repository providing PHP 8.1 packages):
+
+```
+yum install nginx php-fpm php-cli php-pdo php-curl
+```
+
+**Configuration**
+
+- PHP-FPM service must be running.
+- You may need a **domain name** and DNS configuration to make sure you can access **motion-UI** from outside.
+- You will need a SSL certificate.
+- You must create a new vhost in your webserver to serve **motion-UI**. I can't provide full nginx and PHP configuration but here is an example vhost for nginx below.
+
+Nginx vhost:
 
 ```
 # Path to PHP unix socket
@@ -186,6 +177,16 @@ server {
         access_log off;
     }
 }
+```
+
+Be sure to adapt some values before applying:
+
+```
+server unix:/run/php/php8.1-fpm.sock;      => path to PHP unix socket
+SERVER-IP                                  => Server IP address
+SERVERNAME.MYDOMAIN.COM                    => motion-UI dedicated domain name 
+PATH-TO-CERTIFICATE                        => SSL certificate and key filenames
+set $WWW_DIR '/var/www/motionui';          => specify root path to the motion-UI directory (default is /var/www/motionui)
 ```
 
 Once the configuration is applied and nginx is reloaded, you can access motion-UI through a web browser, log in using default login.
