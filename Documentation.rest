@@ -107,8 +107,8 @@ server {
     return 301 https://$server_name$request_uri;
 
     # Path to log files
-    access_log /var/log/nginx/SERVERNAME.MYDOMAIN.COM_access.log;
-    error_log /var/log/nginx/SERVERNAME.MYDOMAIN.COM_error.log;
+    access_log /var/log/nginx/motionui_access.log;
+    error_log /var/log/nginx/motionui_error.log;
 }
 
 server {
@@ -119,8 +119,8 @@ server {
     server_name SERVERNAME.MYDOMAIN.COM;
 
     # Path to log files
-    access_log /var/log/nginx/SERVERNAME.MYDOMAIN.COM_ssl_access.log combined;
-    error_log /var/log/nginx/SERVERNAME.MYDOMAIN.COM_ssl_error.log;
+    access_log /var/log/nginx/motionui_ssl_access.log combined;
+    error_log /var/log/nginx/motionui.COM_ssl_error.log;
 
     # Path to SSL certificate/key files
     ssl_certificate PATH-TO-CERTIFICATE.crt;
@@ -186,7 +186,6 @@ server unix:/run/php/php8.1-fpm.sock;      => path to PHP unix socket
 SERVER-IP                                  => Server IP address
 SERVERNAME.MYDOMAIN.COM                    => motion-UI dedicated domain name 
 PATH-TO-CERTIFICATE                        => SSL certificate and key filenames
-set $WWW_DIR '/var/www/motionui';          => specify root path to the motion-UI directory (default is /var/www/motionui)
 ```
 
 Once the configuration is applied and nginx is reloaded, you can access motion-UI through a web browser, log in using default login.
