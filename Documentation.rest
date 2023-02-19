@@ -163,7 +163,7 @@ server {
 
     # Path to log files
     access_log /var/log/nginx/motionui_ssl_access.log combined;
-    error_log /var/log/nginx/motionui.COM_ssl_error.log;
+    error_log /var/log/nginx/motionui_ssl_error.log;
 
     # Path to SSL certificate/key files
     ssl_certificate PATH-TO-CERTIFICATE.crt;
