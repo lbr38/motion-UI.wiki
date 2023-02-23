@@ -303,7 +303,7 @@ Add a new camera
 Configure camera global & detection settings
 --------------------------------------------
 
-1. Use the |Configure icon| button to show the **Configure camera** panel.
+1. Use the **Configure** button to show the **Configure camera** panel.
 2. From here you can change camera global settings, change the rotation of the image. 
 
 You can also edit motion detection settings in simple or advanced mode. Be sure that you know what you are doing if you choose to use advanced mode. Check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
@@ -318,8 +318,7 @@ You can also edit motion detection settings in simple or advanced mode. Be sure 
 Delete a camera
 ---------------
 
-1. Use the |Delete icon| to delete a camera.
-2. Restart motion (if started) to apply changes.
+1. Use the **Delete** button to delete a camera.
 
 .. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/delete.gif
    :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/delete.gif
@@ -342,7 +341,7 @@ Set up motion auto-start & stop
 2. Use the **Configure autostart** button to show the **Configure autostart** panel.
 3. Define autostart time period for every day of the week.
 4. Save time period configuration.
-5. You can enable autostart and stop **on network device presence**. This will allow motion service to **start** when there is <b>none of the configured device(s)</b> connected to the local network (when nobody is at home). Motion service will **stop** if at least one of the configured device(s) is connected to the local network (when someone is at home). 
+5. You can enable autostart and stop **on network device presence**. This will allow motion service to **start** when there is **none of the configured device(s)** connected to the local network (when nobody is at home). Motion service will **stop** if at least one of the configured device(s) is connected to the local network (when someone is at home).
 6. If you choose to enable autostart and stop on network device presence, you have to specify device's IPv4 address. You may configure static IP adress on your device(s) to be sure they never change, use you local home router to define static DHCP lease for each of your devices.
 
 .. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart/configure.gif
