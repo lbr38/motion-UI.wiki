@@ -41,6 +41,7 @@ Supported OS
 ------------
 
 - Debian 10, 11
+- Might work on Fedora and CentOS but not tested. A rpm package is available anyway.
 
 
 Requirements
