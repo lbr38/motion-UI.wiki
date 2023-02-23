@@ -10,6 +10,10 @@
   :width: 13
   :alt: Cog icon
 
+.. |User icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/resources/icons/user.svg
+  :width: 13
+  :alt: Cog icon
+
 
 Motion-UI installation
 ======================
@@ -36,84 +40,23 @@ As the server is exposed to the Internet, be sure to set up some security betwee
 Supported OS
 ------------
 
-- Debian 10, 11 (including Ubuntu derivatives)
+- Debian 10, 11
 
 
 Requirements
 ------------
 
-- **motion**
-- A webserver with PHP enabled (nginx recommended) to serve **motion-UI**.
+- **motion** (minimal version required **>= 4.4**)
+- Nginx webserver with PHP-FPM enabled to serve **motion-UI**.
 
 
 #############################################################
 
 
-Install motion-UI
------------------
+Install nginx and PHP
+---------------------
 
 Login as **root** or use **sudo** to proceed installation.
-
-**Installation on a Debian system**:
-
-1. Add motion-UI repository key:
-
-```
-curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh_deb.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh_deb.gpg
-```
-
-2. Add motion-UI repository:
-
-```
-# For Debian 11
-echo "deb https://packages.bespin.ovh/repo/motionui/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/motionui.list
-
-# For Debian 10
-echo "deb https://packages.bespin.ovh/repo/motionui/buster/main_prod buster main" > /etc/apt/sources.list.d/motionui.list
-
-# For Ubuntu Jammy 22.04
-echo "deb https://packages.bespin.ovh/repo/motionui/jammy/main_prod jammy main" > /etc/apt/sources.list.d/motionui.list
-
-# For Ubuntu Focal 20.04
-echo "deb https://packages.bespin.ovh/repo/motionui/focal/main_prod focal main" > /etc/apt/sources.list.d/motionui.list
-```
-
-3. Update and install:
-
-```
-apt update
-apt install motionui
-```
-
-**Installation on a Redhat/CentOS system**:
-
-1. Add motion-UI repository:
-
-```
-echo -e "[motionui]
-name=motionui repo on packages.bespin.ovh
-comment=motionui repo on packages.bespin.ovh
-baseurl=https://packages.bespin.ovh/repo/motionui_prod
-enabled=1
-gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh_rpm.pub
-gpgcheck=1" > /etc/yum.repos.d/motionui.repo
-```
-
-2. Install:
-
-```
-yum install motionui
-```
-
-
-**Done**! You must complete your webserver and vhost configuration to access **motion-UI** from a web browser.
-
-
-#############################################################
-
-
-Install a webserver and serve motion-UI
----------------------------------------
 
 **Installation on a Debian system** (you will need to have access to a repository providing PHP 8.1 packages):
 
@@ -231,16 +174,74 @@ SERVERNAME.MYDOMAIN.COM                    => motion-UI dedicated domain name
 PATH-TO-CERTIFICATE                        => SSL certificate and key filenames
 ```
 
-Once the configuration is applied and nginx is reloaded, you can access motion-UI through a web browser, log in using default login.
+Restart **nginx** to apply changes.
 
 
-#############################################################
+Install motion-UI
+-----------------
 
+Login as **root** or use **sudo** to proceed installation.
 
-Default login and password
---------------------------
+**Installation on a Debian system**:
 
-Use following credentials to first login to motion-UI:
+1. Add motion-UI repository key:
+
+```
+curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh_deb.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh_deb.gpg
+```
+
+2. Add motion-UI repository:
+
+```
+# For Debian 11
+echo "deb https://packages.bespin.ovh/repo/motionui/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/motionui.list
+
+# For Debian 10
+echo "deb https://packages.bespin.ovh/repo/motionui/buster/main_prod buster main" > /etc/apt/sources.list.d/motionui.list
+```
+
+3. Update and install:
+
+```
+apt update
+apt install motionui
+```
+
+**Installation on a Redhat/CentOS system**:
+
+1. Add motion-UI repository:
+
+```
+echo -e "[motionui]
+name=motionui repo on packages.bespin.ovh
+comment=motionui repo on packages.bespin.ovh
+baseurl=https://packages.bespin.ovh/repo/motionui_prod
+enabled=1
+gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh_rpm.pub
+gpgcheck=1" > /etc/yum.repos.d/motionui.repo
+```
+
+2. Install:
+
+```
+yum install motionui
+```
+
+If the installation wizard needs a PHP-FPM restart thent restart PHP-FPM service : 
+
+**Restart on a Debian system**:
+
+```
+systemctl restart php8.1-fpm
+```
+
+**Restart on a Redhat/CentOS system**:
+
+```
+systemctl restart php-fpm
+```
+
+**Done**! You can now access **motion-UI** through a web browser (http(s)://SERVERNAME.MYDOMAIN.COM) and login using default credentials :
 
 - Username: **admin**
 - Password: **motionui**
@@ -249,80 +250,116 @@ Use following credentials to first login to motion-UI:
 #############################################################
 
 
-Configuring motion
+motion-UI settings
 ==================
 
-Version required **>= 4.1**
+User interface settings
+-----------------------
 
-Basic configuration
--------------------
-
-By default, motion comes with multiples configuration files in **/etc/motion/** directory:
-
-- **motion.conf** the main configuration file
-- **additional configuration files**, one per camera
-
-.. code-block::
-
-   motion.conf
-   camera1-dist.conf
-   camera2-dist.conf
-   camera3-dist.conf
-   camera4-dist.conf
-
-Best practice is to use **motion.conf** for general configuration and use additional configuration files to **configure each camera individually**. Then have these additional configuration files taken into account by the main file (see the very bottom of motion.conf to include additional files).
-
-For each camera:
-
-- Make sure to specify a **camera Id** (camera_id). Must be a numeric value.
-- Make sure (if the version of motion supports it) to specify a **camera name** (camera_name).
-- Make sure to specify a **target directory** (target_dir) for saving images and/or videos and that it is readable and writeable for the **motionui** group.
-- Test that everything is working well 
-
-Check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
-
-**Notes**:
-
-- If your camera(s) uses **RTSP** protocol, it will not be viewable from **motion-UI** live stream visualization page as HTML is not designed to display RTSP streams. Only MPEG/JPEG camera(s) are supported.
-
-
-Configuring motion-UI
-=====================
-
-
-Set up event registering
-------------------------
-
-Event registering is required to visualize events from motion-UI. Is is also needed to receive mail alerts on event start and end.
-
-From the **MOTION CONFIGURATION** section:
-
-1. Use the |Cog icon| button to automaticaly set up event registering on a specific camera. Repeat the operation for all of the cameras you wish to register events.
-2. This will generate and configure new parameters in the camera configuration file:
-
-      **on_event_start:** This will send a signal to the motionui service that a new event has started.
-
-      **on_event_end:** This will send a signal to the motionui service that the current event has finished.
-      
-      **on_movie_end:** This will send a signal to the motionui that a new video file has been generated for the current event.
-
-3. (optionnal) You can set up another param to also register picture generation. It is not recommended as this will register a lot of files (hundred of) and you will receive a lot of mail alerts (if enabled).
-
-      **Param name:** on_picture_save
-
-      **Param value:** /var/lib/motionui/tools/event --cam-id %t --event %v --file %f
-
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/events-registering/setup.gif
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/events-registering/setup.gif
+1. Click on the |Cog icon| button to show the **Settings** panel.
+2. From here you can edit what sections you want to be displayed on the main page (events, stats, streams...).
 
 
 #############################################################
 
 
+Change password
+---------------
+
+1. Click on the |User icon| button to show the **Userspace** panel.
+2. Specify current password and new password.
+3. Save.
+
+
+#############################################################
+
+
+Cameras
+=======
+
+Add a new camera
+----------------
+
+1. Use the |Add icon| button to add a new camera.
+2. Specify if camera output stream is a video or a static image that needs to be refreshed.
+3. Specify camera name and URL to the video/image stream.
+4. Choose to display camera live stream or not.
+5. Choose to enable motion detection or not. This will generate a new motion configuration file for this camera.
+6. If camera stream is a static image you will have to specify another URL to use for motion detection with a video stream as motion detection is not possible with static images.
+7. Add camera.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/add.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/add.gif
+
+**Notes**:
+
+- If your camera uses **RTSP** protocol, its live stream will not be displayable as HTML pages are not designed to display RTSP streams. Only MPEG/JPEG camera(s) are supported. Motion detection should work anyway.
+
+
+#############################################################
+
+
+Configure camera global & detection settings
+--------------------------------------------
+
+1. Use the |Configure icon| button to show the **Configure camera** panel.
+2. From here you can change camera global settings, change the rotation of the image. 
+
+You can also edit motion detection settings in simple or advanced mode. Be sure that you know what you are doing if you choose to use advanced mode. Check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/configure.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/configure.gif
+
+
+#############################################################
+
+
+Delete a camera
+---------------
+
+1. Use the |Delete icon| to delete a camera.
+2. Restart motion (if started) to apply changes.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/delete.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/delete.gif
+
+
+#############################################################
+
+
+Set up motion auto-start & stop
+-------------------------------
+
+1. Use the **Enable and configure autostart** button to enable motion auto start and stop.
+
+.. raw:: html
+
+    <div align="center">
+        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart-button.png">
+    </div>
+
+2. Use the **Configure autostart** button to show the **Configure autostart** panel.
+3. Define autostart time period for every day of the week.
+4. Save time period configuration.
+5. You can enable autostart and stop **on network device presence**. This will allow motion service to **start** when there is <b>none of the configured device(s)</b> connected to the local network (when nobody is at home). Motion service will **stop** if at least one of the configured device(s) is connected to the local network (when someone is at home). 
+6. If you choose to enable autostart and stop on network device presence, you have to specify device's IPv4 address. You may configure static IP adress on your device(s) to be sure they never change, use you local home router to define static DHCP lease for each of your devices.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart/configure.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart/configure.gif
+
+**Notes**:
+
+- If autostart and stop **on network device presence** is enabled then time period configuration will be ignored.
+
+
+#############################################################
+
+
+Alerts
+======
+
 Set up alert
 ------------
-
-Be sure that event registering is setted up in motion configuration file(s). Otherwise you will not receive any alert on event start nor on file saving. Check the `Set up event registering <https://github.com/lbr38/motion-UI/wiki/Documentation#set-up-event-registering>`_ section.
 
 1. Use the **Enable and configure alert** button to enable mail alerts.
 
@@ -332,7 +369,7 @@ Be sure that event registering is setted up in motion configuration file(s). Oth
         <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts-button.png">
     </div>
 
-2. Use the **Configure alert** button to show the **Configure alerts** panel.
+2. Use the **Configure alerts** button to show the **Configure alerts** panel.
 3. Define alerts time period for every day of the week and one or more mail recipients (separated by a comma).
 4. Save time period configuration.
 5. If no **mutt configuration** has been setted up, generate a new mutt configuration file by using the **Generate muttrc config template**. The template generates a default configuration for a Gmail account, if you wish to use another account type, you will have to search the Internet for the proper SMTP URL to use.
@@ -344,7 +381,7 @@ Be sure that event registering is setted up in motion configuration file(s). Oth
 
 **Notes**:
 
-- Specify Start: **--:--** / End: **--:--** if you wish to not receive any alert on one specific day of the week.
+- Specify Start: **--:--** / End: **--:--** if you wish not to receive any alert on one specific day of the week.
 - Specify Start: **00:00** / End: **00:00** if you wish to receive alerts 24hours a day.
 
 
@@ -352,7 +389,7 @@ Be sure that event registering is setted up in motion configuration file(s). Oth
 
 
 Start and stop motion
----------------------
+=====================
 
 Use the **Start/stop capture** button to start or stop motion service.
 
@@ -366,74 +403,16 @@ Use the **Start/stop capture** button to start or stop motion service.
 #############################################################
 
 
-Set up motion auto start and stop
----------------------------------
+Visualize camera stream in a separate page
+==========================================
 
-1. Use the **Enable and configure autostart** button to enable motion auto start and stop.
-
-.. raw:: html
-
-    <div align="center">
-        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart-button.png">
-    </div>
-
-2. Use the **Configure autostart** button to show the **Configure autostart** panel.
-3. Define autostart time period for every day of the week.
-4. Save time period configuration.
-5. You can enable autostart and stop **on network device presence**. This will allow motion service to **start** when there is none of the configured device(s) connected to the local network (when nobody is at home). Motion service will **stop** if at least one of the configured device(s) is connected to the local network (someone is at home). 
-6. If you choose to enable autostart and stop on network device presence, you have to specify device's IPv4 address. Be sure to configure static IP adress on your device(s) to be sure they never change, use you local home router to define static DHCP lease for each of your devices.
-
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart/configure.gif
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart/configure.gif
-
-**Notes**:
-
-- If autostart and stop **on network device presence** is enabled then time period configuration will be ignored.
-
-
-#############################################################
-
-
-Visualize live stream
-=====================
-
-Use the **Visualize** button to be redirected to the camera live stream page:
+Use the **Visualize** button to be redirected to the camera dedicated live stream page:
 
 .. raw:: html
 
     <div align="center">
         <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-button.png">
     </div>
-
-
-#############################################################
-
-
-Add a http camera
------------------
-
-From the **Live** page:
-
-1. Use the |Add icon| button to add a new http camera stream.
-2. Define a name and specify the URL **that point directly to the JPEG image** provided by the camera stream.
-3. Use the **Add** button to save. You can then edit the camera settings to change the rotation or the refreshing if needed.
-
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-camera/add.gif
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/live-camera/add.gif
-
-
-#############################################################
-
-
-Delete a camera
----------------
-
-From the Live page:
-
-1. Use the |Delete icon| to delete a camera.
-
-.. image:: https://github.com/lbr38/resources/blob/main/screenshots/motionui/documentation/live-camera/delete.gif
-   :target: https://github.com/lbr38/resources/blob/main/screenshots/motionui/documentation/live-camera/delete.gif
 
 
 #############################################################
@@ -468,13 +447,11 @@ Useful
 You can use the **motionui** script to perform actions on your installation:
 
 ```
-/var/lib/motionui/motionui
+sudo motionui
 ```
 
 Available parameters are:
 
 .. code-block::
 
-   -i | --install          ➤  Execute motion-UI installation wizard.
    -p | --set-permissions  ➤  Set necessary permissions on motion-UI directories and files.
-   -s | --deploy-service   ➤  Deploy motion-UI service.
