@@ -188,7 +188,7 @@ Login as **root** or use **sudo** to proceed installation.
 1. Add motion-UI repository key:
 
 ```
-curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh_deb.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh_deb.gpg
+curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh.gpg
 ```
 
 2. Add motion-UI repository:
