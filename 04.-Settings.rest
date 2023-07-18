@@ -1,0 +1,24 @@
+.. |Cog icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/assets/icons/cog.svg
+  :width: 13
+  :alt: Cog icon
+
+.. |User icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/assets/icons/user.svg
+  :width: 13
+  :alt: Cog icon
+
+User interface settings
+-----------------------
+
+1. Click on the |Cog icon| button to show the **Settings** panel.
+2. From here you can edit what sections you want to be displayed on the main page (events, stats, streams...).
+
+
+#############################################################
+
+
+Change password
+---------------
+
+1. Click on the |User icon| button to show the **Userspace** panel.
+2. Specify current password and new password.
+3. Save.
