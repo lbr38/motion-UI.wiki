@@ -19,7 +19,7 @@ Add a new camera
 
 **Notes**:
 
-- If your camera uses **RTSP** protocol, its live stream will not be displayable as HTML pages are not designed to display RTSP streams. Only MPEG/JPEG camera(s) are supported. Motion detection should work anyway.
+- If your camera uses **RTSP** protocol, its live stream will not be displayable as HTML pages are not designed to display RTSP streams. Only MPEG/JPEG camera(s) are supported. Motion detection may work anyway (never tested).
 
 
 #############################################################
