@@ -1,0 +1,49 @@
+.. |Add icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/resources/icons/plus.svg
+  :width: 13
+  :alt: Add icon
+
+
+Add a new camera
+----------------
+
+1. Use the |Add icon| button to add a new camera.
+2. Specify if camera output stream is a video or a static image that needs to be refreshed.
+3. Specify camera name and URL to the video/image stream.
+4. Choose to display camera live stream or not.
+5. Choose to enable motion detection or not. This will generate a new motion configuration file for this camera.
+6. If camera stream is a static image you will have to specify another URL to use for motion detection with a video stream as motion detection is not possible with static images.
+7. Add camera.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/add.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/add.gif
+
+**Notes**:
+
+- If your camera uses **RTSP** protocol, its live stream will not be displayable as HTML pages are not designed to display RTSP streams. Only MPEG/JPEG camera(s) are supported. Motion detection should work anyway.
+
+
+#############################################################
+
+
+Configure camera global & detection settings
+--------------------------------------------
+
+1. Use the **Configure** button to show the **Configure camera** panel.
+2. From here you can change camera global settings, change the rotation of the image. 
+
+You can also edit motion detection settings in simple or advanced mode. Be sure that you know what you are doing if you choose to use advanced mode. Check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/configure.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/configure.gif
+
+
+#############################################################
+
+
+Delete a camera
+---------------
+
+1. Use the **Delete** button to delete a camera.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/delete.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/delete.gif
