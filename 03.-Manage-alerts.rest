@@ -1,0 +1,27 @@
+Set up alert
+------------
+
+**Requirement:**
+
+- You will need to configure a SPF DNS record to allow your server FQDN to send emails. Mutt configuration is no longer supported.
+
+
+1. Use the **Enable and configure alert** button to enable mail alerts.
+
+.. raw:: html
+
+    <div align="center">
+        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts-button.png">
+    </div>
+
+2. Use the **Configure alerts** button to show the **Configure alerts** panel.
+3. Define alerts time period for every day of the week and one or more mail recipients (separated by a comma).
+4. Save time period configuration.
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts/configure.gif
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts/configure.gif
+
+**Notes**:
+
+- Specify Start: **--:--** / End: **--:--** if you wish not to receive any alert on one specific day of the week.
+- Specify Start: **00:00** / End: **00:00** if you wish to receive alerts 24hours a day.
