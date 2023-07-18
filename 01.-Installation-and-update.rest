@@ -1,5 +1,21 @@
 
-Docker installation is now the recommanded way to install motion-UI as it is the easiest way to get a functional motion-UI instance up and running.
+
+
+Where to install motion-UI?
+---------------------------
+
+You can install **motion-UI** on your home server. This server must have access to your http cameras.
+
+e.g. of a home installation:
+
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/motion-draw-io.png
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/motion-draw-io.png
+
+As the server is exposed to the Internet, be sure to set up some security between each points with firewall rules / IP filtering. e.g.:
+
+- Camera's http stream must only be accessible by the server on the local network.
+- Server's motion-UI must only be accessible from outside by using a VPN.
+
 
 Requirements
 ------------
