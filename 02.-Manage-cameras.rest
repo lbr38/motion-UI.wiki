@@ -1,4 +1,4 @@
-.. |Add icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/resources/icons/plus.svg
+.. |Add icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/assets/icons/plus.svg
   :width: 13
   :alt: Add icon
 
