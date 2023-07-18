@@ -6,11 +6,11 @@
   :width: 13
   :alt: Cog icon
 
-User interface settings
+Global settings
 -----------------------
 
 1. Click on the |Cog icon| button to show the **Settings** panel.
-2. From here you can edit what sections you want to be displayed on the main page (events, stats, streams...).
+2. From here you can edit what sections you want to be displayed on the main page (events, stats, streams...) and configure event medias retention.
 
 
 #############################################################
