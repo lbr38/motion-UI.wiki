@@ -23,5 +23,5 @@ Set up alert
 
 **Notes**:
 
-- Specify **Start**: ``--:--`` / **End**: ``--:--`` if you wish not to receive any alert on one specific day of the week.
-- Specify **Start**: ``00:00`` / **End**: ``00:00`` if you wish to receive alerts 24hours a day.
+- Specify **Start:** ``--:--`` and **End:** ``--:--`` if you wish not to receive any alert on one specific day of the week.
+- Specify **Start:** ``00:00`` and **End:** ``00:00`` if you wish to receive alerts 24hours a day.
