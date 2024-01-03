@@ -6,7 +6,7 @@ Set up motion auto-start & stop
 .. raw:: html
 
     <div align="center">
-        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/autostart-button.png">
+        <img src="https://github.com/lbr38/motion-UI/assets/54670129/e3007d7e-f4de-41c2-8c0d-506c393ad59f">
     </div>
 
 2. Use the **Configure autostart** button to show the **Configure autostart** panel.
