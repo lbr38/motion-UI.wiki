@@ -5,8 +5,8 @@ You can install **motion-UI** on your home server. This server must have access 
 
 e.g. of a home installation:
 
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/motion-draw-io.png
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/motion-draw-io.png
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/903b63ee-1728-4ae8-aa80-d0b5e8ad91e6
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/903b63ee-1728-4ae8-aa80-d0b5e8ad91e6
 
 As the server is exposed to the Internet, be sure to set up some security between each points with firewall rules / IP filtering. e.g.:
 
@@ -65,10 +65,10 @@ It is recommended to configure a reverse proxy to access the web interface throu
 
 Here is an example of a nginx reverse proxy. Replace the following values:
 
-- <SERVER-IP>
-- <FQDN>
-- <PATH_TO_CERTIFICATE> (fullchain)
-- <PATH_TO_PRIVATE_KEY>
+- ``<SERVER-IP>``
+- ``<FQDN>``
+- ``<PATH_TO_CERTIFICATE>`` (fullchain)
+- ``<PATH_TO_PRIVATE_KEY>``
 
 
 ```
@@ -170,4 +170,4 @@ docker run -d --restart always --name motionui \
        lbr38/motionui:latest
 ```
 
-4. Connect to https://<FQDN> through a web browser and clear your browser cache with Ctrl+F5.
+4. Connect to https://<FQDN> through a web browser and clear your browser cache with ``Ctrl+F5``.
