@@ -11,7 +11,7 @@ Set up alert
 .. raw:: html
 
     <div align="center">
-        <img src="https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/alerts-button.png">
+        <img src="https://github.com/lbr38/motion-UI/assets/54670129/7a630e6c-d271-455f-9921-b8adc84d1e49">
     </div>
 
 2. Use the **Configure alerts** button to show the **Configure alerts** panel.
