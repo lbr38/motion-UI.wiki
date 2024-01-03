@@ -6,7 +6,7 @@ Set up alert
 - You will need to configure a SPF DNS record to allow your server ``FQDN`` to send emails. Mutt configuration is no longer supported.
 
 
-1. Use the **Enable and configure alert** button to enable mail alerts.
+1. Use the ``Enable and configure alert`` button to enable mail alerts.
 
 .. raw:: html
 
