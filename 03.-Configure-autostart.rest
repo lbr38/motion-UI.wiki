@@ -20,4 +20,6 @@ Set up motion auto-start & stop
 
 **Notes**:
 
+- Specify **Start:** ``--:--`` and **End:** ``--:--`` if you wish not to run motion on a specific day.
+- Specify **Start:** ``00:00`` and **End:** ``00:00`` if you wish to run motion **24hours a day**.
 - If **autostart on network device presence** is enabled then time period configuration will be ignored.
