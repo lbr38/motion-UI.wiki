@@ -12,6 +12,9 @@ Global settings
 1. Click on the |Cog icon| button to show the **Settings** panel.
 2. From here you can edit what sections you want to be displayed on the main page (events, stats, streams...) and configure event medias retention.
 
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/451d9763-758a-4531-bc50-5a22b691dcac
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/451d9763-758a-4531-bc50-5a22b691dcac
+
 
 #############################################################
 
@@ -22,3 +25,6 @@ Change password
 1. Click on the |User icon| button to show the **Userspace** panel.
 2. Specify current password and new password.
 3. Save.
+
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/5c4689eb-6b66-4bba-b5d1-b96f55495495
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/5c4689eb-6b66-4bba-b5d1-b96f55495495
