@@ -20,4 +20,4 @@ Set up motion auto-start & stop
 
 **Notes**:
 
-- If autostart **on network device presence** is enabled then time period configuration will be ignored.
+- If **autostart on network device presence** is enabled then time period configuration will be ignored.
