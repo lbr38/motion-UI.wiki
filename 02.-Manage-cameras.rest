@@ -3,6 +3,8 @@
   :alt: Add icon
 
 
+
+
 Add a new camera
 ----------------
 
@@ -15,13 +17,13 @@ Add a new camera
 7. **Warning**: if camera stream is a ``static`` image you will have to specify another URL to use for motion detection with a ``video`` stream, because motion detection is not possible with static images.
 8. Add camera.
 
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/add.gif
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/add.gif
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/79ab21c4-e2e9-448f-84d8-18deff43c8c9
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/79ab21c4-e2e9-448f-84d8-18deff43c8c9
 
 **Notes**:
 
 - If your camera uses ``RTSP`` protocol, its live stream will not be displayable as HTML pages are not designed to display RTSP streams. Only ``MPEG/JPEG`` cameras are supported. Motion detection may work anyway (but never tested).
-- If you specify authentication **credentials** for a camera, be aware that they will be stored in **clear text** in the motion-UI database and will be used to authenticate using the **HTTP Authorization (Basic) header**.
+- If you specify **authentication credentials** for a camera, be aware that they will be stored in **clear text** in the motion-UI database and will be used to authenticate using the **HTTP Authorization (Basic) header**.
 
 
 #############################################################
@@ -31,12 +33,12 @@ Configure camera global & detection settings
 --------------------------------------------
 
 1. Use the ``Configure`` button to show the **Configure camera** panel.
-2. From here you can change camera global settings, change the rotation of the image. 
+2. From here you can change camera global settings, change the rotation of the image, etc...
 
 You can also edit motion detection settings in **simple** or **advanced** mode. Be sure that you know what you are doing if you choose to use **advanced** mode. Check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
 
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/configure.gif
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/configure.gif
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/5fc1c6ee-0557-403e-8492-ab1efabf84f9
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/5fc1c6ee-0557-403e-8492-ab1efabf84f9
 
 
 #############################################################
@@ -47,5 +49,5 @@ Delete a camera
 
 1. Use the ``Delete`` button to delete a camera.
 
-.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/delete.gif
-   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/motionui/documentation/camera/delete.gif
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/3c8327c1-f463-42ca-afa6-b51b52a57905
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/3c8327c1-f463-42ca-afa6-b51b52a57905
