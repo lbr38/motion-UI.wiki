@@ -3,8 +3,6 @@
   :alt: Add icon
 
 
-
-
 Add a new camera
 ----------------
 
@@ -17,8 +15,8 @@ Add a new camera
 7. **Warning**: if camera stream is a ``static`` image you will have to specify another URL to use for motion detection with a ``video`` stream, because motion detection is not possible with static images.
 8. Add camera.
 
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/79ab21c4-e2e9-448f-84d8-18deff43c8c9
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/79ab21c4-e2e9-448f-84d8-18deff43c8c9
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/29ea957c-0e08-4897-b952-e0a7f591e3f8
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/29ea957c-0e08-4897-b952-e0a7f591e3f8
 
 **Notes**:
 
@@ -37,8 +35,8 @@ Configure camera global & detection settings
 
 You can also edit motion detection settings in **simple** or **advanced** mode. Be sure that you know what you are doing if you choose to use **advanced** mode. Check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
 
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/5fc1c6ee-0557-403e-8492-ab1efabf84f9
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/5fc1c6ee-0557-403e-8492-ab1efabf84f9
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/42c5704e-0773-4b78-a302-3e277755e71a
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/42c5704e-0773-4b78-a302-3e277755e71a
 
 
 #############################################################
@@ -49,5 +47,5 @@ Delete a camera
 
 1. Use the ``Delete`` button to delete a camera.
 
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/3c8327c1-f463-42ca-afa6-b51b52a57905
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/3c8327c1-f463-42ca-afa6-b51b52a57905
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/6cd330eb-ee83-4fd6-8c72-9be81bfd6566
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/6cd330eb-ee83-4fd6-8c72-9be81bfd6566
