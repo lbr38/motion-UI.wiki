@@ -15,8 +15,8 @@ Set up motion auto-start & stop
 5. You can enable autostart **on network device presence**. This will allow motion service to **start** when there is **none of the configured device(s)** connected to the local network (when nobody is at home). Motion service will **stop** if at least one of the configured device(s) is connected to the local network (when someone is at home).
 6. If you choose to enable autostart on network device presence, you have to specify yout device ``IPv4`` address. You may configure static IP adress on your device(s) to be sure they never change, use you local home router to define static DHCP lease for each of your devices.
 
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/75d7de15-6f1d-44ce-b618-78627d0bdfe6
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/75d7de15-6f1d-44ce-b618-78627d0bdfe6
+.. image:: https://github.com/lbr38/motion-UI/assets/54670129/c04600f8-7965-4893-8732-b349ef24905a
+   :target: https://github.com/lbr38/motion-UI/assets/54670129/c04600f8-7965-4893-8732-b349ef24905a
 
 **Notes**:
 
