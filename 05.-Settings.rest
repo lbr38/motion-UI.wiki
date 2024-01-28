@@ -6,18 +6,6 @@
   :width: 13
   :alt: Cog icon
 
-Global settings
------------------------
-
-1. Click on the |Cog icon| button to show the **Settings** panel.
-2. From here you can edit what sections you want to be displayed on the main page (events, stats, streams...) and configure event medias retention.
-
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/451d9763-758a-4531-bc50-5a22b691dcac
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/451d9763-758a-4531-bc50-5a22b691dcac
-
-
-#############################################################
-
 
 Change password
 ---------------
