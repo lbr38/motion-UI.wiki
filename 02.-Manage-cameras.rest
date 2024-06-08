@@ -11,9 +11,10 @@ Add a new camera
 3. Specify camera ``Name`` and ``URL`` to the video/image stream.
 4. Choose to display camera live stream or not.
 5. Choose to enable motion detection or not. This will generate a new motion configuration file for this camera.
-6. Specify credentials if the stream is protected by a login and password (be sure to check the **Notes** section below).
-7. **Warning**: if camera stream is a ``static`` image you will have to specify another URL to use for motion detection with a ``video`` stream, because motion detection is not possible with static images.
-8. Add camera.
+6. Choose to enable timelapse capture. This will generate images every X seconds for this camera (seconds can be configured in the global settings)
+7. Specify credentials if the stream is protected by a login and password (be sure to check the **Notes** section below).
+8. **Warning**: if camera stream is a ``static`` image you will have to specify another URL to use for motion detection with a ``video`` stream, because motion detection is not possible with static images.
+9. Add camera.
 
 .. image:: https://github.com/lbr38/motion-UI/assets/54670129/29ea957c-0e08-4897-b952-e0a7f591e3f8
    :target: https://github.com/lbr38/motion-UI/assets/54670129/29ea957c-0e08-4897-b952-e0a7f591e3f8
