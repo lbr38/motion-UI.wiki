@@ -20,7 +20,7 @@ Add a new camera
 
 **Notes**:
 
-- If your camera uses ``RTSP`` protocol, its live stream will not be displayable as HTML pages are not designed to display RTSP streams. Only ``MPEG/JPEG`` cameras are supported. Motion detection may work anyway (but never tested).
+- If your camera uses ``RTSP`` protocol, its live stream will not be displayable as HTML pages are not designed to display RTSP streams. Only ``MPEG/JPEG`` cameras are supported. Motion detection will work anyway.
 - If you specify **authentication credentials** for a camera, be aware that they will be stored in **clear text** in the motion-UI database and will be used to authenticate using the **HTTP Authorization (Basic) header**.
 
 
