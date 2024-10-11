@@ -1,27 +1,19 @@
-.. |Add icon| image:: https://raw.githubusercontent.com/lbr38/motion-UI/main/www/public/assets/icons/plus.svg
-  :width: 13
-  :alt: Add icon
-
-
 Add a new camera
 ----------------
 
-1. Use the |Add icon| button to add a new camera.
-2. Specify if camera output stream is a ``video`` or a ``static`` image that needs to be refreshed.
-3. Specify camera ``Name`` and ``URL`` to the video/image stream.
-4. Choose to display camera live stream or not.
-5. Choose to enable motion detection or not. This will generate a new motion configuration file for this camera.
-6. Choose to enable timelapse capture. This will generate images every X seconds for this camera (seconds can be configured in the global settings)
-7. Specify credentials if the stream is protected by a login and password (be sure to check the **Notes** section below).
-8. **Warning**: if camera stream is a ``static`` image you will have to specify another URL to use for motion detection with a ``video`` stream, because motion detection is not possible with static images.
-9. Add camera.
+1. Use the ``Add camera`` button to add a new camera.
+2. Specify camera ``Name``.
+3. Specify camera device (e.g. ``/dev/video0``) or network camera URL (e.g. ``http://...`` or ``rtsp://...``).
+4. Choose camera resolution and frame rate.
+5. Specify credentials if the stream is protected by a login and password (be sure to check the **Notes** section below).
+6. Choose to enable motion detection or not. This will generate a new motion configuration file for this camera.
+7. Add camera.
 
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/29ea957c-0e08-4897-b952-e0a7f591e3f8
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/29ea957c-0e08-4897-b952-e0a7f591e3f8
+.. image:: https://github.com/user-attachments/assets/0413cb57-a87f-4779-87ca-7bcbe8e50fa5
+   :target: https://github.com/user-attachments/assets/0413cb57-a87f-4779-87ca-7bcbe8e50fa5
 
 **Notes**:
 
-- If your camera uses ``RTSP`` protocol, its live stream will not be displayable as HTML pages are not designed to display RTSP streams. Only ``MPEG/JPEG`` cameras are supported. Motion detection will work anyway.
 - If you specify **authentication credentials** for a camera, be aware that they will be stored in **clear text** in the motion-UI database and will be used to authenticate using the **HTTP Authorization (Basic) header**.
 
 
@@ -31,13 +23,13 @@ Add a new camera
 Configure camera global & detection settings
 --------------------------------------------
 
-1. Use the ``Configure`` button to show the **Configure camera** panel.
+1. Use the ``Configure`` button to show the **EDIT CAMERA** panel.
 2. From here you can change camera global settings, change the rotation of the image, etc...
 
-You can also edit motion detection settings in **simple** or **advanced** mode. Be sure that you know what you are doing if you choose to use **advanced** mode. Check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
+You can also edit the motion detection raw settings for the camera. Be sure that you know what you are doing, you can check out the official **motion** documentation for more informations on each parameter: `Motion documentation <https://motion-project.github.io/motion_config.html#Configuration_OptionsAlpha>`_
 
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/42c5704e-0773-4b78-a302-3e277755e71a
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/42c5704e-0773-4b78-a302-3e277755e71a
+.. image:: https://github.com/user-attachments/assets/42c09a68-b4d1-4950-aa8c-b5dbebf18f52
+   :target: https://github.com/user-attachments/assets/42c09a68-b4d1-4950-aa8c-b5dbebf18f52
 
 
 #############################################################
@@ -46,7 +38,8 @@ You can also edit motion detection settings in **simple** or **advanced** mode. 
 Delete a camera
 ---------------
 
-1. Use the ``Delete`` button to delete a camera.
+1. Use the ``Configure`` button to show the **EDIT CAMERA** panel.
+2. Use the ``Delete`` button to delete the camera.
 
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/6cd330eb-ee83-4fd6-8c72-9be81bfd6566
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/6cd330eb-ee83-4fd6-8c72-9be81bfd6566
+.. image:: https://github.com/user-attachments/assets/8c8b69e1-7a52-443f-b03b-6e3917a3c848
+   :target: https://github.com/user-attachments/assets/8c8b69e1-7a52-443f-b03b-6e3917a3c848
