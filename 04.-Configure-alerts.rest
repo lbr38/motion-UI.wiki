@@ -10,16 +10,14 @@ Set up alert
 
 .. raw:: html
 
-    <div align="center">
-        <img src="https://github.com/lbr38/motion-UI/assets/54670129/7a630e6c-d271-455f-9921-b8adc84d1e49">
-    </div>
+    <div align="center"><img src="https://github.com/user-attachments/assets/8956f4e9-7575-4a26-97ee-74e6f979b6e3"></div>
 
-2. Use the ``Configure alerts`` button to show the **Configure alerts** panel.
+2. Use the ``Configure alerts`` button to show the **CONFIGURE ALERTS** panel.
 3. Define alerts time period for every day of the week and one or more mail recipients (separated by a comma).
 4. Save time period configuration.
 
-.. image:: https://github.com/lbr38/motion-UI/assets/54670129/2478a207-c65a-466c-8973-21d338ef4bf8
-   :target: https://github.com/lbr38/motion-UI/assets/54670129/2478a207-c65a-466c-8973-21d338ef4bf8
+.. image:: https://github.com/user-attachments/assets/061323a7-9891-4dbb-848a-be346e301fd5
+   :target: https://github.com/user-attachments/assets/061323a7-9891-4dbb-848a-be346e301fd5
 
 **Notes**:
 
