@@ -28,8 +28,8 @@ docker run -d --restart always --name motionui \
 
 Two persistent volumes will be created on the local host:
 
-- ``motionui-data`` (default path: /var/lib/docker/volumes/motionui-data/): contains database and log files
-- ``motionui-captures`` (default path: /var/lib/docker/volumes/motionui-captures/): contains event media files recorded by motion, this directory might grow large depending on your usage
+- ``motionui-data`` (default path: ``/var/lib/docker/volumes/motionui-data/``): contains database and log files
+- ``motionui-captures`` (default path: ``/var/lib/docker/volumes/motionui-captures/``): contains event media files recorded by motion, this directory might grow large depending on your usage
 
 3. Check that the container is running:
 
