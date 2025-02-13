@@ -13,8 +13,7 @@ Run the docker image
 
 - ``FQDN`` Fully Qualified Domain Name of the motion-UI server.
 
-2. Run the container with the env variables, the exposed port and some persistent volumes:
-
+2. Run the container with the env variables, the exposed ports and some persistent volumes:
 
 ```bash
 docker run -d --restart unless-stopped --name motionui \
