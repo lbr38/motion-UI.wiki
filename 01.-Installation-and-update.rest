@@ -34,8 +34,8 @@ Two persistent volumes will be created on the local host:
 ```
 docker ps
 
-CONTAINER ID   IMAGE                   COMMAND            CREATED       STATUS          PORTS                    NAMES
-18a274c32a8c   lbr38/motionui:latest   "/entrypoint.sh"   12 days ago   Up 11 minutes   0.0.0.0:8080->8080/tcp   motionui
+CONTAINER ID   IMAGE                   COMMAND            CREATED       STATUS          PORTS     NAMES
+18a274c32a8c   lbr38/motionui:latest   "/entrypoint.sh"   12 days ago   Up 11 minutes             motionui
 ```
 
 Reverse proxy
