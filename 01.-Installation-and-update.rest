@@ -20,6 +20,7 @@ Run the docker image
 docker run -d --restart unless-stopped --name motionui \
        -e FQDN=motionui.example.com \
        -p 8080:8080 \
+       -p 8555:8555 \
        -v /etc/localtime:/etc/localtime:ro \
        -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
        -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
@@ -149,6 +150,7 @@ docker system prune -a -f
 docker run -d --restart unless-stopped --name motionui \
        -e FQDN=motionui.example.com \
        -p 8080:8080 \
+       -p 8555:8555 \
        -v /etc/localtime:/etc/localtime:ro \
        -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
        -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
