@@ -16,10 +16,8 @@ Run the docker image
 2. Run the container with the env variables, the exposed ports and some persistent volumes:
 
 ```bash
-docker run -d --restart unless-stopped --name motionui \
+docker run -d --restart unless-stopped --name motionui --network=host \
        -e FQDN=motionui.example.com \
-       -p 8080:8080 \
-       -p 8555:8555 \
        -v /etc/localtime:/etc/localtime:ro \
        -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
        -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
@@ -146,10 +144,8 @@ docker system prune -a -f
 - ``FQDN`` Fully Qualified Domain Name of the motion-UI server.
 
 ```bash
-docker run -d --restart unless-stopped --name motionui \
+docker run -d --restart unless-stopped --name motionui --network=host \
        -e FQDN=motionui.example.com \
-       -p 8080:8080 \
-       -p 8555:8555 \
        -v /etc/localtime:/etc/localtime:ro \
        -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
        -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
