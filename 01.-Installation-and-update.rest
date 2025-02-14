@@ -13,7 +13,7 @@ Run the docker image
 
 - ``FQDN`` Fully Qualified Domain Name of the motion-UI server.
 
-2. Run the container with the env variables, the exposed ports and some persistent volumes:
+2. Run the container with the env variables and some persistent volumes:
 
 ```bash
 docker run -d --restart unless-stopped --name motionui --network=host \
@@ -43,7 +43,7 @@ Reverse proxy
 
 Once the container is up and running, motion-UI will be accessible through a web browser on http://localhost:8080
 
-It is recommended to configure a reverse proxy to access the web interface through a dedicated FQDN and port 443 (you will need to have a valid SSL certificate).
+It is recommended to configure a reverse proxy to access the web interface through a dedicated ``FQDN`` and port ``443`` (you will need to have a valid SSL certificate).
 
 Here is an example of a nginx reverse proxy. Replace the following values:
 
@@ -115,7 +115,7 @@ server {
 
 Restart nginx to apply.
 
-Open your web browser and connect to https://<FQDN> using the default credentials to complete the installation:
+Open your web browser and connect to https://<FQDN> using the default credentials:
 
 - **Username:** admin
 - **Password:** motionui
