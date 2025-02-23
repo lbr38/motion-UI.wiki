@@ -168,6 +168,6 @@ If you want to access motion-UI from outside your local network, you have 2 opti
 Make sure you know what you are doing and that you are aware of the security risks associated with exposing services to the internet. Firewall rules are mandatory to secure your setup.
 
 - Add a DNS record for your FQDN pointing to your public IP address.
-- Configure your router to forward the port ``443`` and the port ``8555`` (this one is required for the live streams) to the host where the motion-UI container is running.
+- Configure your router to forward the port ``443`` and the port ``8555`` (this one is required for live stream using WebRTC technology) to the host where the motion-UI container is running.
 - Set up firewall rules on your router, on your host or both, to only allow access to the ports ``443`` & ``8555`` from trusted IP addresses.
 
