@@ -124,7 +124,7 @@ Open your web browser and connect to https://<FQDN> using the default credential
 Update motion-UI
 ------------------
 
-**Upgrade path**: to avoid issues, you should always update to the next version available and not jump to the latest version directly. Example: if you are running version ``6.0.0``, you should first update to ``6.0.1`` then ``6.1.0``, etc. See the releases page for all available versions: https://github.com/lbr38/motion-UI/releases
+**Upgrade path**: to avoid any issues, you should avoid to skip versions when updating motion-UI. Example: if you are running version ``6.0.0``, you should first update to ``6.0.1`` then ``6.1.0``, etc. See the releases page for all available versions: https://github.com/lbr38/motion-UI/releases
 
 When a new version of motion-UI is released, you can update your installation by following these steps:
 
