@@ -124,6 +124,8 @@ Open your web browser and connect to https://<FQDN> using the default credential
 Update motion-UI
 ------------------
 
+**Upgrade path**: to avoid issues, you should always update to the next version available and not jump to the latest version directly. Example: if you are running version ``6.0.0``, you should first update to ``6.0.1`` then ``6.1.0``, etc. See the releases page for all available versions: https://github.com/lbr38/motion-UI/releases
+
 When a new version of motion-UI is released, you can update your installation by following these steps:
 
 1. Stop and delete the current container:
@@ -139,7 +141,7 @@ docker rm -f motionui
 docker system prune -a -f
 ```
 
-3.Pull and run the latest image available (or specify a version). You will have to pass the following environment variables to the container:
+3.Pull and run the new image (specify the target version or ``latest`` if you were on the latest version). You will have to pass the following environment variables to the container:
 
 - ``FQDN`` Fully Qualified Domain Name of the motion-UI server.
 
@@ -149,7 +151,7 @@ docker run -d --restart unless-stopped --name motionui --network=host \
        -v /etc/localtime:/etc/localtime:ro \
        -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
        -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
-       lbr38/motionui:latest
+       lbr38/motionui:<VERSION>
 ```
 
 4. Connect to https://<FQDN> through a web browser and clear your browser cache with ``Ctrl+F5``.
