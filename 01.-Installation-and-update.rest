@@ -17,11 +17,11 @@ Run the docker image
 
 ```bash
 docker run -d --restart unless-stopped --name motionui --network=host \
-       -e FQDN=motionui.example.com \
-       -v /etc/localtime:/etc/localtime:ro \
-       -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
-       -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
-       lbr38/motionui:latest
+    -e FQDN=motionui.example.com \
+    -v /etc/localtime:/etc/localtime:ro \
+    -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
+    -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
+    lbr38/motionui:latest
 ```
 
 Two persistent volumes will be created on the local host:
@@ -38,14 +38,20 @@ CONTAINER ID   IMAGE                   COMMAND       CREATED       STATUS       
 18a274c32a8c   lbr38/motionui:latest   "/init"       12 days ago   Up 11 minutes             motionui
 ```
 
+Once the container is up and running, motion-UI will be accessible through a web browser on http://localhost:8080. It is recommended to configure a reverse proxy to access the web interface through a dedicated ``FQDN`` and port ``443`` (you will need to have a valid SSL certificate). See an example below.
+
+Default credentials to access the web interface:
+
+- **Username**: admin
+- **Password**: motionui
+
+
 Reverse proxy
 -------------
 
-Once the container is up and running, motion-UI will be accessible through a web browser on http://localhost:8080
+Here is an example of a nginx reverse proxy.
 
-It is recommended to configure a reverse proxy to access the web interface through a dedicated ``FQDN`` and port ``443`` (you will need to have a valid SSL certificate).
-
-Here is an example of a nginx reverse proxy. Replace the following values:
+1. Create a new vhost and replace the following values:
 
 - ``<SERVER-IP>``
 - ``<FQDN>``
@@ -105,6 +111,7 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Port 443;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         proxy_read_timeout 86400;
@@ -113,18 +120,15 @@ server {
 }
 ```
 
-Restart nginx to apply.
+2. Reload nginx to apply.
 
-Open your web browser and connect to https://<FQDN> using the default credentials:
-
-- **Username:** admin
-- **Password:** motionui
+3. Open your web browser and connect to ``http://<FQDN>``
 
 
 Update motion-UI
 ------------------
 
-**Upgrade path**: to avoid any issues, you should avoid to skip versions when updating motion-UI. Example: if you are running version ``6.0.0``, you should first update to ``6.0.1`` then ``6.1.0``, etc. See the releases page for all available versions: https://github.com/lbr38/motion-UI/releases
+**Upgrade path**: to avoid any issues, you must avoid to skip versions when updating motion-UI. For example, if you are running version ``6.0.0``, you must first update to ``6.0.1`` then ``6.1.0``, etc, until you reach the latest version. See the releases page for all available versions: https://github.com/lbr38/motion-UI/releases
 
 When a new version of motion-UI is released, you can update your installation by following these steps:
 
@@ -141,20 +145,18 @@ docker rm -f motionui
 docker system prune -a -f
 ```
 
-3.Pull and run the new image (specify the target version or ``latest`` if you were on the latest version). You will have to pass the following environment variables to the container:
+3. Pull and run the new image (specify the target version or ``latest`` if you were on the latest version before). You will have to pass the following environment variables to the container:
 
 - ``FQDN`` Fully Qualified Domain Name of the motion-UI server.
 
 ```bash
 docker run -d --restart unless-stopped --name motionui --network=host \
-       -e FQDN=motionui.example.com \
-       -v /etc/localtime:/etc/localtime:ro \
-       -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
-       -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
-       lbr38/motionui:<VERSION>
+    -e FQDN=motionui.example.com \
+    -v /etc/localtime:/etc/localtime:ro \
+    -v /var/lib/docker/volumes/motionui-data:/var/lib/motionui \
+    -v /var/lib/docker/volumes/motionui-captures:/var/lib/motion \
+    lbr38/motionui:<VERSION>
 ```
-
-4. Connect to https://<FQDN> through a web browser and clear your browser cache with ``Ctrl+F5``.
 
 External access
 ---------------
